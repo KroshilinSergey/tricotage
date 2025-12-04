@@ -1,0 +1,181 @@
+.catalog_main {
+  display: flex;
+}
+
+.about_link {
+  width: 20%;
+  padding: 20px;
+}
+
+/*аккордеон*/
+/* Стили для аккордеона */
+.accordion {
+    width: 100%;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: white;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-title {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-weight: 600;
+    font-size: 18px;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.accordion-title:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.accordion-title[aria-expanded="true"] {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.accordion-title[aria-expanded="true"] .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-icon {
+    font-size: 20px;
+    margin-right: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.accordion-arrow {
+    transition: transform 0.3s ease;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.accordion-content {
+    background-color: #f8f9fa;
+    padding: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    transform-origin: top;
+}
+
+.accordion-content.show {
+    max-height: 500px;
+    opacity: 1;
+    padding: 20px;
+    transform: translateY(0);
+}
+
+.about_link-all {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 10px;
+}
+
+.about_link-one {
+    display: block;
+    padding: 12px 1px;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: #333;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.about_link-one:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.about_link-one:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+}
+
+.about_link-one:hover:before {
+    transform: scaleY(1);
+}
+
+/* Анимация появления элементов */
+.accordion-content.show .about_link-one {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.accordion-content.show .about_link-one:nth-child(1) { animation-delay: 0.1s; }
+.accordion-content.show .about_link-one:nth-child(2) { animation-delay: 0.15s; }
+.accordion-content.show .about_link-one:nth-child(3) { animation-delay: 0.2s; }
+.accordion-content.show .about_link-one:nth-child(4) { animation-delay: 0.25s; }
+.accordion-content.show .about_link-one:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .about_link-all {
+        grid-template-columns: 1fr;
+    }
+    
+    .accordion-title {
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    .accordion-content.show {
+        padding: 16px;
+    }
+    
+    .about_link-one {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}

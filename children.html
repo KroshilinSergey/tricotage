@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Росссийский трикотаж - Каталог товаров</title>
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/catolog.css">
+    <link rel="stylesheet" href="css/checking.css">
+    <script src="js/script.js"></script>
+    <script src="js/accordeon.js"></script>
+    <script src="js/checking.js"></script>
+  </head>
+  <body>
+    <!-- Шапка сайта -->
+    <header>
+      <div class="top-bar">
+        <div class="container top-bar-content">
+          <div class="contact-info">
+            <div><i class="fas fa-phone"></i> +7 (917) 965-95-72</div>
+            <div><i class="fas fa-envelope"></i> kroshilina.o428@gmail.com</div>
+          </div>
+          <div class="user-actions">
+            <div><i class="fas fa-user"></i> Личный кабинет</div>
+            <div><i class="fas fa-heart"></i> Избранное</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-header">
+        <div class="container header-content">
+          <a href="#" class="logo">
+            <i class="fas fa-tshirt"></i> ИП Крошилина О.В.
+          </a>
+
+          <div class="search-bar">
+            <input type="text" placeholder="Поиск товаров...">
+            <button><i class="fas fa-search"></i></button>
+          </div>
+
+          <div class="header-actions">
+            <div class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">3</span>
+            </div>
+            <div class="wishlist-icon">
+              <i class="fas fa-heart"></i>
+              <span class="wishlist-count">5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="container">
+          <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="#" class="nav-link">Главная</a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Каталог</a>
+              <ul class="dropdown-menu">
+                <li><a href="#" class="dropdown-item">Футболки</a></li>
+                <li><a href="#" class="dropdown-item">Свитшоты</a></li>
+                <li><a href="#" class="dropdown-item">Худи</a></li>
+                <li><a href="#" class="dropdown-item">Брюки</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Новинки</a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Распродажа</a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">О нас</a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Контакты</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+  
+    
+
+    <!-- Модальное окно авторизации/регистрации -->
+    <div class="auth-modal" id="authModal">
+      <div class="auth-modal-content">
+        <button class="auth-close">&times;</button>
+
+        <div class="auth-modal-scrollable">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Вход</button>
+            <button class="auth-tab" data-tab="register">Регистрация</button>
+          </div>
+
+          <!-- Форма входа -->
+          <form class="auth-form active" id="loginForm">
+            <div class="form-content">
+              <h3>Вход в личный кабинет</h3>
+
+              <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail"
+                  placeholder="Введите ваш email" required>
+                <div class="error-message" id="loginEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Пароль</label>
+                <input type="password" id="loginPassword"
+                  placeholder="Введите пароль" required>
+                <div class="error-message" id="loginPasswordError"></div>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="rememberMe">
+                  <span>Запомнить меня</span>
+                </label>
+                <a href="#" class="forgot-password">Забыли пароль?</a>
+              </div>
+
+              <button type="submit" class="btn-auth">Войти</button>
+
+              <div class="auth-divider">
+                <span>или войти через</span>
+              </div>
+
+              <div class="social-auth">
+                <button type="button" class="social-btn vk">
+                  <i class="fab fa-vk"></i> ВКонтакте
+                </button>
+                <button type="button" class="social-btn google">
+                  <i class="fab fa-google"></i> Google
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Форма регистрации -->
+          <form class="auth-form" id="registerForm">
+            <div class="form-content">
+              <h3>Регистрация</h3>
+
+              <div class="form-group">
+                <label for="regName">Имя и фамилия</label>
+                <input type="text" id="regName" placeholder="Иван Иванов"
+                  required>
+                <div class="error-message" id="regNameError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="example@mail.ru"
+                  required>
+                <div class="error-message" id="regEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regPhone">Телефон</label>
+                <input type="tel" id="regPhone" placeholder="+7 (900) 123-45-67"
+                  required>
+                <div class="error-message" id="regPhoneError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regPassword">Пароль</label>
+                <input type="password" id="regPassword"
+                  placeholder="Не менее 6 символов" required>
+                <div class="error-message" id="regPasswordError"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="regConfirmPassword">Подтвердите пароль</label>
+                <input type="password" id="regConfirmPassword"
+                  placeholder="Повторите пароль" required>
+                <div class="error-message" id="regConfirmPasswordError"></div>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="acceptTerms" required>
+                  <span>Я согласен с <a href="#">правилами</a> и <a
+                      href="#">политикой конфиденциальности</a></span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-auth">Зарегистрироваться</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Обновленная структура личного кабинета -->
+    <div class="account-modal" id="accountModal">
+      <div class="account-modal-content">
+        <button class="account-close">&times;</button>
+
+        <div class="account-modal-scrollable">
+          <div class="account-header">
+            <div class="user-avatar">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-info">
+              <h3 id="userName">Иван Иванов</h3>
+              <p id="userEmail"><i class="fas fa-envelope"></i>
+                ivan@example.com</p>
+              <p id="userPhone"><i class="fas fa-phone"></i> +7 (900)
+                123-45-67</p>
+            </div>
+            <button class="btn-logout" id="logoutBtn">
+              <i class="fas fa-sign-out-alt"></i> Выйти
+            </button>
+          </div>
+
+          <div class="account-tabs">
+            <button class="account-tab active"
+              data-tab="profile">Профиль</button>
+            <button class="account-tab" data-tab="orders">Заказы</button>
+            <button class="account-tab" data-tab="wishlist">Избранное</button>
+            <button class="account-tab" data-tab="addresses">Адреса</button>
+          </div>
+
+          <div class="account-content">
+            <!-- Вкладка профиля -->
+            <div class="account-tab-content active" id="profileTab">
+              <form id="profileForm">
+                <h4>Редактировать профиль</h4>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="editName">Имя</label>
+                    <input type="text" id="editName" placeholder="Имя">
+                  </div>
+                  <div class="form-group">
+                    <label for="editSurname">Фамилия</label>
+                    <input type="text" id="editSurname" placeholder="Фамилия">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="editEmail">Email</label>
+                  <input type="email" id="editEmail" placeholder="Email">
+                </div>
+
+                <div class="form-group">
+                  <label for="editPhone">Телефон</label>
+                  <input type="tel" id="editPhone" placeholder="Телефон">
+                </div>
+
+                <div class="form-group">
+                  <label for="editBirthday">Дата рождения</label>
+                  <input type="date" id="editBirthday">
+                </div>
+
+                <button type="submit" class="btn-save">Сохранить
+                  изменения</button>
+              </form>
+            </div>
+
+            <!-- Вкладка заказов -->
+            <div class="account-tab-content" id="ordersTab"
+              style="display: none;">
+              <h4>История заказов</h4>
+              <div class="orders-list">
+                <div class="order-empty">
+                  <i class="fas fa-shopping-bag"></i>
+                  <p>У вас пока нет заказов</p>
+                  <button class="btn-browse">Перейти в каталог</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Вкладка избранного -->
+            <div class="account-tab-content" id="wishlistTab"
+              style="display: none;">
+              <h4>Избранные товары</h4>
+              <div class="wishlist-empty">
+                <i class="fas fa-heart"></i>
+                <p>В избранном пока нет товаров</p>
+                <button class="btn-browse">Перейти в каталог</button>
+              </div>
+            </div>
+
+            <!-- Вкладка адресов -->
+            <div class="account-tab-content" id="addressesTab"
+              style="display: none;">
+              <h4>Мои адреса</h4>
+              <div class="addresses-list">
+                <div class="address-card">
+                  <div class="address-header">
+                    <h5>Основной адрес</h5>
+                    <button class="btn-edit-address"><i
+                        class="fas fa-edit"></i></button>
+                  </div>
+                  <p>г. Тольятти, ул. Тополиная, 24А</p>
+                  <p>ТЦ "Каретный Двор"</p>
+                </div>
+                <button class="btn-add-address">
+                  <i class="fas fa-plus"></i> Добавить новый адрес
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
