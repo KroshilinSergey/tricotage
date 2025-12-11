@@ -199,7 +199,7 @@ nav {
 
 /* Баннер */
 .banner {
-    background: url(/img/трикотаж\ для\ всех.png);
+    background: url(../img/трикотаж\ для\ всех.png);
     background-size: cover;
     background-position: center;
     color: white;
